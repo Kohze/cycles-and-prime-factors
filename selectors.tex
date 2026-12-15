@@ -1,0 +1,1179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp bounds for independent approximations on arbitrary sets of cycles and prime factors},pdfauthor={Robin Gounder and Samuel Schmidt},pdfkeywords={Kubilius model, total variation, random permutations, prime factors, sieve methods}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\e}{\mathrm e}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Geom}{\operatorname{Geom}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ww}{\omega}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\LL}{\mathcal L}
+\title{\vspace{-34pt}Sharp bounds for independent approximations\\on arbitrary sets of cycles and prime factors\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence: \href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{15 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bfseries\boldmath
+We estimate the joint law of cycle counts of a uniform permutation
+on an arbitrary set of lengths. Let $Z$ be the probability that
+the independent Poisson model uses too many letters, and put
+$L=\log(1/Z)$. The total variation distance is between $Z$ and
+$Z\exp((\log 2+o(1))L/\log L)$, uniformly as $L$ tends to infinity.
+The constant is optimal. The same bounds hold for any set of
+irreducible factors of a random monic polynomial over a finite field.
+For any set of rational primes we give an analogous two-sided
+estimate for the Kubilius model using a fractional-part correction.
+Finally we prove a sieve inequality in which the independent product
+tail controls the main error and, for interval supports, each divisibility discrepancy at
+$d$ costs at most $2^{\omega(d)}$ in the sum of absolute differences.
+We prove sharpness even for a sieve with zero input discrepancies.
+\end{abstract}
+{\raggedright\noindent\textbf{Keywords}\quad Kubilius model, total variation, random permutations, prime factors, sieve methods.\par}
+
+\section{How far can the independent model be from the truth?}
+
+For a permutation of $n$ letters, observing just cycles of length $n$
+gives a very different approximation problem from observing all lengths
+up to $n$. In the first problem the number observed is Bernoulli of
+mean $1/n$, within $O(n^{-2})$ of its Poisson approximation. In the
+second, the independent counts need not use exactly $n$ letters.
+In fact the total variation distance tends to one. The independent
+probability of using exactly $n$ letters is
+$\exp(-\sum_{j\le n}1/j)$ by the cycle index formula.
+
+We give bounds that depend on the entire set of coordinates
+observed. Our measure of error is
+\[
+ d_{\TV}(P,Q)=\sup_A|P(A)-Q(A)|=\tfrac12\sum_x |P(x)-Q(x)|.
+\]
+The sum formula applies to countably supported laws.
+For brevity we use the same notation for random variables.
+Write $\Geom(b)$ for the law with probabilities $(1-b)b^k$ at
+$k\ge0$. For $0<Z<1$ put $L=\log(1/Z)$ and use the notation
+\begin{equation}\label{U}
+       U(Z)=Z\exp\left((\log 2)\frac L{\log L}
+               +O\left(\frac{L\log\log L}{(\log L)^2}\right)\right)
+           \qquad(L\to\infty)
+\end{equation}
+in upper bounds. We also use the sharper expression
+\[
+ U_*(Z)=Z\exp\left((\log 2)\frac L{\log L}
+       +(\log 2)\frac{L\log\log L}{(\log L)^2}
+       +O\left(\frac L{(\log L)^2}\right)\right).
+\] The constants are uniform in the subsets, including
+when they vary with all other parameters. At $Z=0$ put $U(0)=U_*(0)=0$.
+Away from zero we use the trivial bound one. All logarithms are natural.
+
+\begin{theorem}[Cycles and irreducibles]\label{hard}
+In each of the following models let $d$ denote the total variation
+distance of the vector of observed counts from the indicated
+independent vector. Then
+\[
+                         Z\le d\le U_*(Z).
+\]
+\begin{enumerate}
+\item Choose a uniform permutation of $n$ letters. For any
+$I\subseteq\{1,\ldots,n\}$ count cycles of each length $i\in I$.
+Take independent $B_i\sim\Pois(1/i)$ and put
+$Z=\Prob(\sum_{i\in I} i B_i>n)$.
+\item Choose a uniform monic polynomial of degree $n$ over
+$\F_q$. For any set $\cP$ of monic irreducibles observe the
+multiplicity of each $P\in\cP$. Take independent
+$B_P\sim\Geom(q^{-\deg P})$ and put
+$Z=\Prob(\sum_{P\in\cP}(\deg P) B_P>n)$.
+The estimate is uniform in the prime power $q$.
+\end{enumerate}
+In both cases the leading coefficient $\log 2$ is best possible, even
+with the field fixed in the second case.
+\end{theorem}
+
+For positive integers a sharp cutoff misses the divisibility errors
+below the endpoint. We retain their fractional parts.
+
+\begin{theorem}[Integers]\label{integers}
+Let $X\ge1$ be integral. For an arbitrary set $\cP$ of primes,
+compare the valuations at $p\in\cP$ of a uniform integer in $[1,X]$
+with independent $B_p\sim\Geom(1/p)$. Put
+\begin{equation}\label{Zinteger}
+      M=\prod_{p\in\cP}p^{B_p},\qquad
+      Z=\E\left[\frac M X\fr{X/M}\right],
+\end{equation}
+where $\{t\}=t-\lfloor t\rfloor$ and the integrand is one for $M>X$,
+including $M=\infty$. The distance $d$ satisfies
+\[
+     Z\exp(-O(\sqrt{L\log L}))\le d\le U_*(Z)
+                  \qquad(L\to\infty).
+\]
+The leading coefficient $\log 2$ in the upper bound is best possible,
+even for sets with $\sum_{p\in\cP}1/p\to0$.
+\end{theorem}
+
+For example, when $\cP=\{p\}$ and $X=p^k$, the exact distance and
+$Z$ both equal $p^{-k-1}$. Replacing the integrand in
+\eqref{Zinteger} by $\min(1,M/X)$ would multiply $Z$ by
+$1+(p-1)(k+1)$. For $X=p^k-1$, the distance is $p^{-k}$
+while $Z$ is asymptotic to $k(1-1/p)p^{-k}$ for fixed $p$ and
+$k\to\infty$. Indeed the first law then agrees with the geometric
+law conditioned to be below $k$. Thus $d\ge Z$ would be false
+in Theorem~\ref{integers}.
+
+\paragraph{A general sieve.}
+We can also work with imperfect information about divisibility
+up to a level $X$. For a finite set of primes $\cP$ write
+$\langle\cP\rangle$ for the semigroup of positive integers supported
+on $\cP$, and write $d\mid A$ for the event
+$A_p\ge v_p(d)$ for all $p\in\cP$, where $A$ is a vector of
+nonnegative integer exponents.
+
+\begin{theorem}[Divisibility discrepancies]\label{sieve}
+Let $\cP\subseteq[2,y]$, $X\ge y\ge2$, and let $G_p$ be independent
+nonnegative integer random variables for $p\in\cP$. Write
+$g(d)=\Prob(d\mid G)$ for $d\in\langle\cP\rangle$.
+Suppose there are $C\ge1$ and $0\le r_p\le\rho<1$ such that
+\begin{equation}\label{ratio}
+ g(p^{j+1})\le r_p g(p^j)\ \text{if }\Prob(G_p=j)>0,\quad
+ \sum_{p\in\cP,\ p\le z} r_p\log p\le C\log z\ (z\ge2),\quad
+ r_p\le C/\log p .
+\end{equation}
+For instance $r_p\ll1/p$ suffices for the two growth bounds.
+Write $\cG$ for the primes where the support of $G_p$ has an
+internal gap, that is, it omits an integer between two support
+points. For an arbitrary vector $A$ of nonnegative integer
+exponents set
+\[
+ Z=\Prob\left(\prod_{p\in\cP}p^{G_p}>X/y\right).
+\]
+With the implied constant in \eqref{U} depending only on
+$C,\rho$,
+writing $\delta(d)=|\Prob(d\mid A)-g(d)|$, we have
+\begin{equation}\label{generalbound}
+ d_{\TV}(A,G)\le U(Z)+
+ \frac12\sum_{\substack{d\le X\\d\in\langle\cP\rangle}}
+      2^{\omega(d)}\delta(d)
+ +\sum_{p\in\cG}\sum_{\substack{j\ge1\\p^j\le X}}\delta(p^j).
+\end{equation}
+Here $\omega$ counts distinct prime factors. The coefficient $\log 2$
+is optimal even for Bernoulli variables $G_p$ of means $1/p$
+and zero discrepancies at every $d\le X$.
+\end{theorem}
+
+\paragraph{Background.}
+The independent process viewpoint and exact formulas for total
+variation are classical. See Arratia and Tavar\'e \cite{AT,ATgeneral}
+for permutations and general combinatorial structures, including
+the arbitrary-subset identity in \cite[Theorem~3]{ATgeneral}. See
+Arratia, Barbour and Tavar\'e \cite{ABT} for polynomials.
+For the first $k$ cycle counts, estimates in terms of $n/k$ go
+back to \cite{AT}. See Manstavi\v cius and Petuchovas \cite{MP}
+for refined asymptotics. Ford \cite[Theorems~1.19--1.20]{Ford}
+uses a sieve and also treats counts grouped over disjoint subsets.
+For sets inside $[1,k]$, projection already gives the initial
+interval bound. We use the actual probability of exceeding $n$
+for the coordinates retained, which can be much smaller.
+
+For integers, the theory of Kubilius \cite{Kub} has a long history.
+For all primes up to $y$, with $u=\log X/\log y$, Tenenbaum
+\cite[Theorem~1 and (1.12)]{Ten} obtains the factor
+$2^{u+O(u/\log u)}$ relative to the Dickman function in his
+limiting formula, and much finer information in suitable ranges.
+The occurrence of $\log 2$ for the initial interval is thus
+already implicit in his result. Our bound compares the error to
+\eqref{Zinteger} for each set, even when the primes lie far from
+an initial interval or have a vanishing reciprocal sum.
+Chen, Jaramillo and Yang \cite[Theorem~1.5]{CJY} allow arbitrary
+prime sets under a size condition and also nonuniform input
+distributions. Theorem~\ref{integers} concerns the uniform input
+and has no size condition.
+
+For a general level of distribution see Ford \cite{Shift} on
+shifted primes and Gorodetsky \cite[Theorem~2.3]{Gor} on the
+Kubilius model for sieve sequences. With level $X$ and intermediate
+threshold $X/y$, the latter bound has a product tail, a further
+sieve error below the threshold and a discrepancy sum. We replace those two reference terms by a function of the product tail alone,
+and for interval supports use just the factor $2^{\omega(d)}$ in the discrepancy sum.
+For gaps there is an additional prime-power sum.
+The dimension assumption (2.3) of \cite{Gor} implies
+\eqref{ratio} for the local tails in that theorem. Indeed take
+$r_p$ to be the supremum of $g(p^{j+1})/g(p^j)$ over support points
+$j$. On a finite interval the choices of these points are independent
+in (2.3), by choosing the exponents of its integer $d$ separately.
+Taking a singleton interval gives $r_p\le1-\exp(-B/\log p)$
+in the notation of \cite{Gor}. Taking logarithms on
+$z^{1/2}\le p\le z$ for $z\ge4$ gives $\sum r_p\ll1$ on this band.
+Summing with weights $\log p$ on successive such bands gives
+\eqref{ratio}.
+
+\paragraph{Method.}
+We first work with Poisson variables of different weights. We reveal
+the intensities in order of increasing weight. The change in the
+signed error is bounded by twice the error at a smaller capacity.
+The probability of exceeding capacity obeys a closely related
+differential equation. We compare the error with a function of this probability.
+Its logarithmic derivative is chosen to accommodate the factor two. For integers we must also control cases in which rounding makes
+the discrepancy exceptionally small. In Section~\ref{discretesec}
+a discrete analogue of the comparison yields Theorem~\ref{sieve}.
+We give sharp examples in Section~\ref{sharpsec}.
+
+\section{Comparison by increasing the intensities}\label{comparison}
+
+Consider a finite list of weights $w_i\ge c>0$ with intensities
+$\lambda_i\ge0$, satisfying
+\begin{equation}\label{growth}
+          \sum_{w_i\le b} w_i\lambda_i\le C b
+                      \qquad (b>0).
+\end{equation}
+Order by nondecreasing weight, splitting ties arbitrarily.
+Concatenate intervals of lengths $\lambda_i$ in this order on
+$[0,T]$, with $T=\sum_i\lambda_i$. Write $w(t)$ for the current
+weight and $i(t)$ for the coordinate. Zero intensities may be omitted.
+Let $S_t$ be the sum of the weights at the points of a Poisson
+process of rate one up to time $t$.
+Use either of the functions
+\[
+           \phi(x)=\ind_{x<0},\qquad
+           \phi(x)=\min(1,e^{-x}).
+\]
+Write $F_x(t)=\E\phi(x-S_t)$, for every real $x$.
+
+\begin{lemma}\label{continuous}
+Suppose $0\le D_x(t)\le 2$ are measurable in $t$ and
+\begin{equation}\label{recursion}
+        D_x(t)\le\phi(x)+2\int_0^t D_{x-w(v)}(v)\,dv
+                 \qquad(x\in\R,\ 0\le t\le T).
+\end{equation}
+Then $\tfrac12 D_x(t)\le U_*(F_x(t))$, with constants depending
+only on $c,C$.
+\end{lemma}
+
+\begin{proof}
+Put $a=\log 2$. For large $l$ define
+\[
+  K(l)=\frac{l}{B\log l},\quad
+  P(l)=\frac{a l}{\log l-\log\log l-\log B-10},\qquad
+  H(e^{-l})=e^{-l+P(l)} .
+\]
+Here $B$ is a sufficiently large constant depending only on $c,C$.
+For $l$ above a fixed threshold $l_0$, the function $P$ is
+increasing and concave with $0<P'<1/2$, as follows by differentiation.
+Extend $P$ below $l_0$ by its tangent there, and set $H(0)=0$.
+Thus $H$ is increasing on $[0,1]$. We prove
+\begin{equation}\label{barrier}
+                    D_x(t)\le A H(F_x(t))
+\end{equation}
+for a large constant $A$, by induction on intervals of length $c$
+in $x$, starting with $x<0$, where $F_x=1$. We only need
+$L=-\log F_x(t)$ sufficiently large, by increasing $A$.
+The case $F_x(t)=0$ can occur only for the hard cutoff with $t=0$
+and $x\ge0$, when \eqref{recursion} gives zero.
+
+For $0<v<t$ abbreviate
+$f=F_x(v)$, $l=-\log f$ and $g=F_{x-w(v)}(v)$. By conditioning
+on the next Poisson point,
+\begin{equation}\label{derivative}
+           F_x'(v)=g-f\ge0
+\end{equation}
+almost everywhere. We have $f>0$ for $v>0$ by unbounded Poisson
+counts. Put $K=K(l)$. Where $g\ge K f$, concavity of $P$ gives
+\[
+ \frac{2H(g)}{H'(f)(g-f)}
+ \le \frac{2\exp(-P'(l)\log K)}
+           {(1-P'(l))(1-1/K)}
+ \le 1-\frac1{\log l}.
+\]
+For the last inequality, $P'(l)=(a/\log K)(1+9/\log K+
+O_B((\log K)^{-2}))$ by differentiation, and
+$\log K\sim\log l$. The integral of $H'(f)(g-f)$ over
+$0<v<t$ is at most $H(F_x(t))$, by integrating first away
+from zero. There is a saving of at least
+$H(F_x(t))/(2\log(2L))$ on integrating the right side against
+$H'(f)(g-f)$ over the full interval and comparing with $H(F_x(t))$.
+Indeed, on $e^{-2L}\le f\le e^{-L}$ the factor subtracted is at
+least $1/\log(2L)$, and $H(e^{-2L})=o(H(e^{-L}))$.
+If $f$ starts within this range, the missing initial integral
+provides at least the same saving.
+
+We bound the other times, where $g<K f$. First $w=w(v)\le x$,
+since otherwise $g=1>K f$. Marking one Poisson point gives
+\[
+ \E[S_v\phi(x-S_v)]=\int_0^v w(u)F_{x-w(u)}(v)\,du\le Cw g .
+\]
+This follows from $k\Prob(B_1=k)=\lambda\Prob(B_1=k-1)$ for a
+Poisson variable $B_1$ of mean $\lambda$. For the hard cutoff
+$f\le Cw g/x$ if $x>0$. For the other cutoff,
+\[
+                  f\le(e^{-w}+2Cw/x)g
+\]
+when $w\le x/2$, by separating $S_v\le x-w$ from its complement.
+Consequently, apart from $w\le\log(2K)$ for the exponential
+cutoff, all the times under consideration have $w\ge c_1 x/K$,
+with $c_1>0$ depending only on $C$. There are no such times at $x=0$.
+
+Divide the remaining times into ranges $R\le l<2R$ with
+$R=2^jL$, $j\ge0$, and put $J=K(2R)$. In each range the length
+of times with $w\ge c_1x/J$ is less than $J^{-5}$ for $x>0$.
+Otherwise, by the end of the range the Poisson process on those
+times could have $\lfloor J/c_1\rfloor+1$ points on a subset of
+length $J^{-5}$, forcing an overflow. The probability is at least
+$\exp(-C_1J\log J)$ by the Poisson formula, contradicting
+$f\le e^{-R}$ up to the endpoint by continuity if $B$ is large.
+Thus the times with $g<K f$ outside the exception contribute
+at most $2A J^{-4}H(e^{-R})$ to \eqref{recursion} on this range
+by induction, since $H(g)\le K H(f)$.
+
+For the exceptional small weights, iterating \eqref{recursion}
+on ordered simplices gives
+\[
+ D_z(v)\le e^{-z}\exp\left(2\int_0^v e^{w(u)}\,du\right).
+\]
+The remainder after $h$ steps is at most $2(2v)^h/h!$.
+If $w(v)\le b=\log(2J)$, then $v\ll b$ and
+$\int_0^v e^{w(u)}\,du\ll e^b$ by \eqref{growth}, splitting
+at $w=b/2$. Here $v\ll b$ uses the lower bound $c$ on the weights.
+Their contribution is therefore at most $\exp(C_2J)e^{-x}$.
+Since $e^{-x}\le f\le e^{-R}$ in the exponential case and
+$P(R)\ge (aB/3)J$, this is at most $e^{-J}H(e^{-R})$ for $B$
+large. All choices of $B$ precede the choice of the large threshold
+for $L$.
+
+The sum of these errors is $o(A H(e^{-L})/\log L)$ since
+$K(2R)$ grows at least geometrically in $j$ for $L$ large.
+Also $\phi(x)\le F_x(t)=o(H(e^{-L})/\log L)$.
+The saving from \eqref{derivative} thus completes the induction.
+Finally $P(L)=aL/\log L+aL\log\log L/(\log L)^2+
+O(L/(\log L)^2)$, proving the asserted estimate.
+\end{proof}
+
+\section{Factorial moments and independent counts}\label{moments}
+
+We explain why the comparison lemma applies to three different
+sampling procedures. For a finite vector $V$ of counts and
+multi-indices $a$ of nonnegative integers, put
+\[
+           (V)_a=\prod_i V_i(V_i-1)\cdots(V_i-a_i+1).
+\]
+An empty product is one. Suppose that for each real capacity $x$
+we have a subprobability law $P_x$ with factorial moments
+\begin{equation}\label{fac}
+   \E_{P_x}(V)_a =
+       \alpha\left(x-\sum_i a_i w_i\right)\prod_i\lambda_i^{a_i},
+        \quad 0\le\alpha\le1,\quad 1-\alpha\le\phi .
+\end{equation}
+This includes $a=0$, so $P_x$ has mass $\alpha(x)$.
+Thin coordinate $i$ independently by retaining each object with
+probability equal to the fraction of interval $i$ covered at time $t$.
+Write $P_x(t)$ for this law and $Q(t)$ for independent Poisson
+variables with means given by the covered lengths.
+
+\begin{lemma}\label{thin}
+The sum of absolute differences $D_x(t)=\norm{P_x(t)-Q(t)}_1$
+satisfies \eqref{recursion}.
+\end{lemma}
+
+\begin{proof}
+Put $J_i=\delta_{e_i}-\delta_0$ with $e_i$ the $i$-th unit vector.
+In the convolution algebra of finite signed measures on count vectors,
+\[
+  P_x(t)=\sum_{h\ge0}\frac1{h!}\int_{[0,t]^h}
+     \alpha\left(x-\sum_{j=1}^h w(v_j)\right)
+           J_{i(v_1)}*\cdots*J_{i(v_h)}\,d\mathbf v .
+\]
+The term at zero is $\alpha(x)\delta_0$. Indeed the masses
+$\delta_V$ can be expanded by writing each $\delta_{e_i}$
+as $\delta_0+J_i$ and raising to the observed multiplicity by
+convolution. Take expectations and apply \eqref{fac} with the
+thinning probabilities. The expected sum of absolute norms is
+at most $\exp(2t)$ by the same moments, justifying the expansion.
+For a univariate factorial-moment inequality using the absolute
+expansion see Afendras and Papadatos \cite[Theorem~2.1]{AP}.
+The series for $Q(t)$ has $\alpha$ replaced by one. Differentiate
+on the interiors of the intervals using the absolutely and locally
+uniformly convergent differentiated series. The derivative of the
+difference is
+\[
+         J_{i(t)}*(P_{x-w(t)}(t)-Q(t)).
+\]
+The norm of $J_i$ is two. Integration from zero proves the lemma.
+\end{proof}
+
+\paragraph{Permutations.}
+For $x\ge0$ use the uniform permutation of $\lfloor x\rfloor$
+letters, keeping all the prescribed coordinates, with zero counts
+at lengths that do not fit. At $x<0$ take the zero measure.
+Now $\alpha(x)=\ind_{x\ge0}$. To count ordered choices of $a_i$
+cycles of each length $i$, first select and order the letters,
+divide by a factor $i$ for each cyclic rotation, and permute the
+remaining letters. Dividing by $\lfloor x\rfloor!$ yields
+\eqref{fac} with $w_i=i$ and $\lambda_i=1/i$.
+Equation~\eqref{growth} holds with $C=1$. At $x=n$ the hard
+cutoff in Lemmas~\ref{continuous} and~\ref{thin} gives the
+asserted upper bound. The event defining $Z$ is impossible
+for a permutation, giving the lower bound.
+
+\paragraph{Replacing a valuation by cycle counts.}
+For each observed valuation $v$ independently, take a uniform
+auxiliary permutation of $v$ letters and retain its cycle counts.
+This preserves total variation exactly. It is the same randomization
+on either side, and adding the lengths recovers $v$.
+Given $v$, the factorial moment with $a_j$ cycles of length $j$
+is $\prod_j j^{-a_j}$ times the indicator of
+$v\ge\sum_j j a_j$. Thus if $v\sim\Geom(b)$ the new counts
+are independent Poisson variables of means $b^j/j$, by the
+factorial expansion in Lemma~\ref{thin} on each finite sublist.
+
+\paragraph{Polynomials.}
+At $x\ge0$ use degree $\lfloor x\rfloor$. A fixed monic divisor
+of degree $s$ occurs with probability $q^{-s}$ if $s\le x$
+and with probability zero otherwise. This gives \eqref{fac}
+after randomization with $\alpha(x)=\ind_{x\ge0}$ and
+\[
+        w_{P,j}=j\deg P,\qquad
+        \lambda_{P,j}=\frac{q^{-j\deg P}}j .
+\]
+The total weighted intensity at each integer $m\ge1$ is at
+most one, since
+$\sum_{\deg P\mid m}\deg P=q^m$ over all monic irreducibles,
+by factoring $T^{q^m}-T$. This verifies \eqref{growth}.
+Apply the hard cutoff and use the degree obstruction for the lower
+bound. This proves Theorem~\ref{hard} apart from sharpness.
+
+Here and below one may first project to finitely many coordinates.
+For an increasing exhaustion, total variation increases to that of
+the full laws. Indeed finite-coordinate events approximate all events
+in the sum of the two measures by the monotone class theorem.
+The probabilities of strict overflow also increase to their full
+values. Use \eqref{barrier} with the same constants and the same continuous
+function $H$ before taking the limit, using monotone convergence also for the
+exponential cutoff.
+
+\paragraph{Integers.}
+Give each positive integer up to $e^x$ mass $e^{-x}$.
+For a divisor $d$ the mass of its multiples is
+$d^{-1}\alpha(x-\log d)$, where
+\[
+ \alpha(z)=e^{-z}\lfloor e^z\rfloor,\qquad
+ h(z)=1-\alpha(z)=e^{-z}\{e^z\}\le\min(1,e^{-z}).
+\]
+The cycle construction gives \eqref{fac} with
+$w_{p,j}=j\log p$ and $\lambda_{p,j}=p^{-j}/j$.
+The bound $\sum_{p\le z}(\log p)/p\ll\log z$ for $z\ge2$,
+from Chebyshev's estimate and partial summation, gives
+\eqref{growth} by summing geometrically in $j$. For $x=\log X$
+we recover probability measures, and obtain
+\begin{equation}\label{smoothproxy}
+         d\le U_*(F),\qquad F=\E\min(1,M/X).
+\end{equation}
+We next pass from $F$ to $Z$.
+
+\section{The cost of integer rounding}\label{rounding}
+
+Write $T=\Prob(M>X)$, so $T\le Z\le F$ and $d\ge T$.
+If $\sum_{p\in\cP}1/p=\infty$ then $M=\infty$ almost surely by
+independence and both $Z$ and $d$ are one. We may thus assume
+\[
+       H=\sum_{p\in\cP}1/p<\infty,\qquad
+       b=\prod_{p\in\cP}(1-1/p)>0 .
+\]
+The reference mass at $m\in\langle\cP\rangle$ is $Q(m)=b/m$.
+Write $P(m)$ for the true law of the $\cP$-part of the integer.
+All integer sums in this section are supported on $\langle\cP\rangle$.
+We may suppose $\cP$ is nonempty and $L=\log(1/Z)$ is large.
+
+\subsection{Comparing the two upper bounds}
+
+Let $p_0$ be the smallest selected prime, put
+$\mathcal I=(X e^{-2L},X]$, and write
+$r=1+\lfloor 2L/\log p_0\rfloor$. We claim that if $H\ge1$
+or $\log p_0\le\sqrt{L\log L}$, then
+\begin{equation}\label{Fclaim}
+ Z\le F\le O(e^{-2L})+\exp(O(\sqrt{L\log L}))T .
+\end{equation}
+For the latter condition, send each $a\in\mathcal I$ to
+$m=a p_0^j$ with $j$ minimal such that $m>X$. The contribution of
+$a$ to $F$ is $b/X\le p_0 Q(m)$. There are at most $r$ preimages
+of $m$. The range below $\mathcal I$ costs at most $e^{-2L}$,
+which proves \eqref{Fclaim} in this case.
+
+Now suppose $H\ge1$ and $\log p_0>\sqrt{L\log L}$.
+Multiplying any $a\in\mathcal I$ by any ordered $r$-tuple of
+selected primes, allowing repetitions, gives an integer $m>X$.
+By $Q(ap)=Q(a)/p$, summing over these choices gives
+\[
+      H^r\Prob(M\in\mathcal I)
+         \le \E[\omega(M)^r\ind_{M>X}].
+\]
+Indeed the final $m$ determines $a$ once the tuple is known.
+Up to $\omega(M)\le10(H+L)$ the right side divided by $H^r$
+is bounded by $(10(1+L))^r T$. Beyond this cutoff the weight
+$\omega(M)^r$ is at most $\exp(\omega(M)/2)$ for large $L$,
+since $r=O(\sqrt{L/\log L})$. The bound
+$\E\exp(\omega(M))\le\exp((e-1)H)$ by independence gives
+an error $O(e^{-3L})$. This proves \eqref{Fclaim}.
+
+Since $Z=e^{-L}$, we get both the claimed lower bound from $T$
+and the upper bound from \eqref{smoothproxy}. Replacing $-\log F$
+by $L$ changes the logarithm of the upper bound by at most
+$O(\sqrt{L\log L})$, absorbed by $O(L/(\log L)^2)$.
+
+\subsection{Small reciprocal sum}
+
+It remains to consider $H<1$ and $\log p_0>\sqrt{L\log L}$.
+For any positive integer $a$ supported on
+$\cP$ define
+\[
+    \delta_a=\frac1a-\frac{\lfloor X/a\rfloor}{X}
+              =\frac{\{X/a\}}X\ge0,\qquad
+    Z=b\sum_a\delta_a .
+\]
+These are the discrepancies in the masses of multiples of $a$.
+M\"obius inversion on multiples gives
+\[
+  d\le \sum_a 2^{\omega(a)}\delta_a
+     =b^{-1}\E[2^{\omega(M)}h(\log(X/M))].
+\]
+Indeed the discrepancy at $m$ is a signed sum of the $\delta_{mj}$
+with weights $\mu(j)$ up to sign. Absolute convergence follows
+from $\sum_a 2^{\omega(a)}/a<\infty$.
+For $k>1$ H\"older's inequality and independence give
+\[
+    d\le b^{-1} Z^{1-1/k}
+       \big(\E 2^{k\omega(M)}\big)^{1/k}
+       \le b^{-1} Z^{1-1/k}\exp(2^kH/k).
+\]
+Take $k=(\log L-\log\log L)/\log 2$ and use
+$\log(1/b)\ll H$ to obtain the bound $U_*(Z)$.
+
+\subsection{The lower bound for small reciprocal sum}
+
+We have
+\begin{equation}\label{range}
+          Z\le e^{-2L}+T+b\sum_{a\in\mathcal I}\delta_a .
+\end{equation}
+For each $a\in\mathcal I$, since $P$ has support in $[1,X]$,
+\[
+ \delta_a\le
+ \sum_{\substack{m\le X\\a\mid m}} (Q(m)-P(m))_+
+     +\Prob(a\mid M,\ M>X).
+\]
+Whenever the last event occurs, multiply $a$ by factors of $M/a$
+one prime at a time until the product first exceeds $X$.
+It follows by a union bound that its probability is at most
+\[
+      \sum_{\substack{m>X,\ a\mid m\\\Omega(m/a)\le r}}1/m ,
+\]
+where $\Omega$ counts prime factors with multiplicity. For the
+terms with $m\le X$ we also have $\Omega(m/a)\le r$.
+There are at most $(1+\omega(m))^r$ choices of a divisor with
+at most $r$ omitted prime factors, by listing the omissions
+and padding with ones. Multiplying by $b$ and summing gives
+\[
+   b\sum_{a\in\mathcal I}\delta_a
+     \le\sum_m(1+\omega(m))^r(Q(m)-P(m))_+ .
+\]
+For $\omega(m)\le L^2$ the contribution is at most
+$\exp(O(\sqrt{L\log L}))d$. Above $L^2$ the weight is at most
+$\exp(\omega(m)/2)$ for large $L$, and our exponential moment
+bound gives $O(e^{-2L})$ for this part. Now \eqref{range} and
+$T\le d$ prove Theorem~\ref{integers} apart from sharpness.
+
+\section{A sieve with a product tail}\label{discretesec}
+
+We prove Theorem~\ref{sieve}. There are two issues with applying the
+preceding comparison directly. First we only have discrepancies for
+products up to a given level. Second the exponents need not be
+geometric. We keep the individual discrepancy terms separate from
+the start. For the discrete argument fix a large $K$, write $\ell=\log K$
+and put $\theta=1-(\log 2+6/\ell)/\ell$. Constants here may
+depend on $C,\rho$.
+
+\subsection{The comparison for Bernoulli variables}
+
+We call $p$ large if $\log p>K^{10}$. Suppose $B_p$ are independent
+Bernoulli variables on a subset $P$ of the large primes, with
+means $b_p\le r_p$. Set
+\[
+  F(x,P)=\Prob\left(\sum_{p\in P} B_p\log p>x\right).
+\]
+For $x<0$ let $V(x,P)=1$. For $x\ge0$ use the recursion
+\[
+  V(x,P)=\min\left(1,\ 2\sum_{p\in P} b_p
+                       V(x-\log p,P_{<p})\right),\qquad
+  P_{<p}=\{l\in P:l<p\}.
+\]
+
+\begin{lemma}\label{bernoulli}
+For every real $x$ and all $P$ as above,
+\[
+            V(x,P)\le \exp(O(K\log K)) F(x,P)^\theta.
+\]
+\end{lemma}
+
+\begin{proof}
+Induct on $|P|$, using the multiplier $\exp(BK\log K)$ for
+large fixed $B$. We only need the case $x\ge0$ and
+$F=F(x,P)<\exp(-BK\log K)$.
+Write $f=F(x,P_{<p})$ and $g=F(x-\log p,P_{<p})$. The new value
+when adjoining $p$ in increasing order is $f'=f+b_p(g-f)$.
+If $g\ge K f$, then
+\[
+                2b_p g^\theta\le (1-1/\ell)((f')^\theta-f^\theta).
+\]
+Indeed the difference is at least
+$\theta b_p(1-1/K)g^\theta(1/K+b_p)^{\theta-1}$ when $g>0$,
+and $b_p\le C K^{-10}$. These differences telescope.
+
+When $g<K f$ we must have $\log p\le x$. Marking one successful
+Bernoulli variable and using independence gives, for $x>0$,
+\[
+  x f\le \E\left[S\ind_{S>x}\right]
+     \le \sum_{l\in P_{<p}} b_l\log l\ g\le C g\log p,\qquad
+              S=\sum_{l\in P_{<p}} B_l\log l .
+\]
+Thus $\log p\ge x/(CK)$ in this case, and there is no such term
+if $x=0$. The sum of the $b_p$ over these primes is less than
+$K^{-5}$. Otherwise take a subset with sum between $K^{-5}$ and
+$2K^{-5}$. The probability of exactly $h=\lfloor CK\rfloor+1$
+successes on that subset is at least
+$(1-2K^{-5})(K^{-5}/2)^h/h!$. Indeed, in choosing the successes
+in order, previously chosen primes use at most $hC K^{-10}$
+of the sum. This contradicts the smallness of $F$. Thus the remaining
+terms in $2\sum_p b_p g^\theta$ sum to at most
+$2K^{-5}(KF)^\theta$. Combining the estimates proves the induction.
+\end{proof}
+
+\subsection{Thresholds and discrepancies}
+
+We first reduce to supports containing zero. Write $a_p$ for the
+least support point, and $D=\prod p^{a_p}$. If $D>X/y$ the
+reference tail is one, so suppose $D\le X/y$.
+Replace $A_p$ by $\max(A_p,a_p)$ at cost at most
+$\sum_{p:a_p>0}\delta(p^{a_p})$, then subtract $a_p$ from
+both exponents and replace $X$ by $X/D$. The tail is unchanged.
+Every discrepancy with nonempty support in the new problem
+corresponds to that of
+$d\prod_{p\mid d}p^{a_p}$ in the old one for a test at $d$.
+These products are distinct, preserve the number of prime factors
+and avoid the discrepancies already paid. We henceforth use the
+new parameters, dropping the distinction in notation.
+
+At each prime write
+\[
+            0=m_0<m_1<m_2<\cdots
+\]
+for the support points, with the prime implicit. If there are
+finitely many, append one terminal value equal to the last plus
+one, of zero reference probability. A jump to $m_i$ for $i\ge1$
+is detected at exponent $u_i=m_{i-1}+1$. For any internal
+gap with $p^{m_i}\le X/y$, round values of $A_p$ in that gap up
+to $m_i$. This costs at most
+$\delta(p^{u_i})+\delta(p^{m_i})$, since the reference tails
+there agree. These endpoints for different gaps are disjoint.
+Their sum is covered by the last term of \eqref{generalbound}.
+No other rounding is needed. A jump above $X/y$ in prime-power
+size, or to a terminal value, will always be treated by a bound
+on the entire event above the preceding support point.
+
+We use bounded real tests of norm at most one, so we are estimating
+twice the total variation. On one branch of the calculation let $d$
+be the product of the selected $p^{m_i}$, called the nominal product,
+and let $q$ be the corresponding product of $p^{u_i}$. We compare
+expectations on the events that these thresholds have been reached,
+without normalizing the restrictions. The two masses differ by
+$\delta(q)$, since rounding preserves all the threshold events.
+The reference mass is $g(q)$, and $q\le d$. Whenever $q\le X$,
+the cost of stopping the branch is at most
+\begin{equation}\label{stopcost}
+                           \delta(q)+2g(q).
+\end{equation}
+This holds even if some selected coordinates are still observed.
+
+For an unselected prime, a test $f$ of the exponent and all other
+coordinates can be expanded from its value at zero in jumps
+\begin{equation}\label{jump}
+        \ind_{A_p\ge u_i}\big(f(m_i)-f(m_{i-1})\big).
+\end{equation}
+We use the rounded observations and write the formula on the
+actual side, with the identical expansion on the reference side.
+Stop at the first jump with $d p^{m_i}>X/y$ or with terminal
+value. Its difference uses the actual observed value in place of
+$f(m_i)$ on the first side, and the reference observation on the
+second. More explicitly, on the threshold event the last difference
+is $f(A_p)-f(m_{i-1})$ or $f(G_p)-f(m_{i-1})$, respectively.
+Thus telescoping is exact. Each difference costs a factor two
+in norm. In the last term we apply \eqref{stopcost} immediately.
+All thresholds satisfy $q p^{u_i}\le X$ since
+$d p^{m_{i-1}}\le X/y$ and $p\le y$.
+For a terminal value the reference term in \eqref{stopcost} is zero.
+
+\subsection{Order of expansion}
+
+First process all primes with $\log p\le K^{10}$, in any fixed order,
+by the preceding expansion. A choice of the constant term sets
+that coordinate to zero. A difference at a nonterminal, noncrossing
+jump fixes one threshold and leaves a new test on the other
+coordinates, divided by two to restore the norm bound.
+
+We next expand the large primes, keeping the first jumps for last.
+Call a jump with $i\ge2$ a higher jump. Fix an order on the large
+primes. At the start of this stage, and immediately after each chosen
+higher jump, do the following on a branch with $d\le X/y$.
+
+\begin{enumerate}
+\item For every remaining prime at which $d p^{m_1}>X/y$,
+replace that coordinate by zero, permanently on this branch.
+This also applies to coordinates already reduced to the first jump.
+With $b_p=g(p)$ the cost for each is at most
+$2(\delta(qp)+2g(q)b_p)$, by \eqref{stopcost} on its first hit.
+If the sum of these $b_p$ exceeds one, stop the branch instead.
+Primes with first jump terminal can simply be set to zero with
+cost $2\delta(qp)$.
+
+\item Expand the remaining higher jumps in order. At a given prime
+use as baseline $f(m_1\ind_{A_p\ge1})$ in place of $f(0)$,
+and take \eqref{jump} for $i\ge2$. Here $d p^{m_1}\le X/y$,
+so the threshold check for the last term is still valid.
+On the baseline branch this coordinate remains available as a
+Bernoulli observation. On a higher jump it is removed.
+Thus the expansion gives one branch with all remaining coordinates
+reduced to Bernoulli observations, and one for each choice of the
+first higher jump. On each continuing higher branch apply step 1
+again before expanding any further higher jumps. Only primes later
+in the fixed order are eligible for further higher jumps.
+\end{enumerate}
+
+On a branch of Bernoulli observations use capacity
+$x=\log(X/(yd))$. Either stop with \eqref{stopcost} or expand
+a test from all zeros, in increasing order of primes. Its difference
+when adjoining $p$ costs a factor two on a hit, with a new test
+on the smaller primes. Thus the product in this part is incremented
+by $p$ on a hit, even if $m_1>1$. We only test whether this coordinate
+is positive. If the updated capacity is negative we stop immediately,
+and the actual threshold product has remained at most $X$.
+Evaluating the all-zero term costs $\delta(q)$ at the current
+threshold product. By choosing the better option for the reference
+cost in the recursion for $V$, we pay at most
+\begin{equation}\label{berncharge}
+                 2g(q)V(x,P)
+\end{equation}
+in addition to discrepancy terms, where $P$ consists of the
+remaining Bernoulli coordinates. This follows by induction, since
+each new threshold multiplies reference mass by $b_p$.
+
+For clarity, a term $\delta(q)$ is charged only upon stopping
+or evaluating the constant term after all remaining observations
+have been set to zero. Each nontrivial product $q$ occurs at most
+once. It specifies every chosen threshold at a small prime. At a
+large prime, exponents at least two specify higher jumps, and
+exponent one specifies a first hit. The former are taken in the
+fixed order, the latter in decreasing order on the Bernoulli branch.
+A first hit charged in step 1 occurs only as the sole first hit
+of that product and removes that prime before the Bernoulli branch.
+Thus it cannot be charged again. The cost of the discrepancy at
+$q$ is at most $2^{\omega(q)}\delta(q)$, including all factors
+from differences. This verifies the discrepancy term after division
+by two, with the rounding cost already accounted for.
+
+\subsection{Averaging the reference costs}
+
+For each assignment of small-prime jumps and large-prime higher
+jumps define
+\[
+  F_d=\Prob\left(d\prod_{p\text{ unassigned large}}
+                 p^{m_1(p) B_p}>X/y\right),\qquad
+                B_p=\ind_{G_p\ge1}.
+\]
+Include in this product even primes suppressed by step 1.
+For a crossing branch $F_d=1$. If we stop while processing small
+primes, complete their assignment by zeros. We can ignore assignments
+of zero reference mass.
+
+For a fixed assignment the reference cost of step 1 is
+$O(g(q) F_d)$ before factors from previous jumps. Indeed the
+probability of at least one of the removed hits is at least
+$1-\exp(-\sum b_p)$ and is bounded above by $F_d$. The same
+estimate covers stopping if the sum exceeds one.
+For \eqref{berncharge}, the ordinary Bernoulli tail is at most
+$F_d$ since all $m_1(p)\ge1$. By Lemma~\ref{bernoulli} the total
+reference cost is at most
+\begin{equation}\label{ideal}
+      \exp(O(K\log K))\sum_d 2^{\omega(d)}g(q)F_d^\theta .
+\end{equation}
+In this formula $q$ is formed just from the indicated jumps,
+before any Bernoulli expansion. The empty assignment is included.
+Each assignment is reached at most once, since step 1 is applied
+only on entry to the large primes or after a higher jump. Its
+cost and the cost of the branch with no further higher jumps
+are grouped together.
+
+We give details for bounding \eqref{ideal}, since dropping the
+distinction between a first hit and a higher jump in this sum can
+lose the constant in \eqref{U}. From \eqref{ratio}, by dividing
+$\log p$ into dyadic intervals,
+\begin{equation}\label{smalllarge}
+    \sum_{p\text{ small}}r_p=O(\log K),\qquad
+    \sum_{p\text{ large}} r_p^2=O(K^{-10}).
+\end{equation}
+Let $E_d$ be the reference event specifying exactly the assigned small
+values and the assigned higher values at large primes, with all other
+large primes below their second jump. This last condition is automatic
+if there is no second jump, and deterministic zeros can be omitted from
+the likelihood ratios below. These events are disjoint.
+At an assigned value the exact probability is at least $1-r_p$
+times the threshold probability, also at zero. At an unassigned
+large prime the chance of a higher value is at most $r_p^2$.
+Consequently
+\[
+   g(q)\le \exp(O(\log K))\,\Prob(E_d)\,H_d,\qquad
+   H_d=\prod_{p\text{ with assigned higher jump}}(1-r_p)^{-1}.
+\]
+
+Conditional on $E_d$, the unassigned large coordinates are independent
+and take only their first two values. In changing their first-hit
+probabilities back to the original $b_p$, the likelihood ratio is
+on the conditional support is at most one at zero and at most $(1-r_p)^{-1}$ at a hit. For
+$h=(\log K)^3$ its $h$-th moment under the conditional law is at
+most $\exp(O(h\sum_{p\text{ large}}r_p^2))$. Indeed each conditional
+hit probability is at most $b_p\le r_p$, and
+$(1-r_p)^{-h}=1+O(hr_p)$ there. Thus for
+$\mathcal E=\{\prod p^{G_p}>X/y\}$, H\"older gives
+\[
+       F_d^\theta\ll \Prob(\mathcal E\mid E_d)^{\theta'},
+       \qquad \theta'=\theta(1-1/h).
+\]
+Use H\"older once more in \eqref{ideal} with $k=1/(1-\theta')$.
+The sum without its prefactor is at most
+\[
+    \exp(O(\log K)) Z^{\theta'}
+      \left(\sum_d\Prob(E_d)(2^{\omega(d)}H_d)^k\right)^{1/k}.
+\]
+Here $2^k\le K$. The last sum is at most
+$\exp(O(K\log K))$, by independence and \eqref{smalllarge}.
+A small prime contributes a factor at most $1+K r_p$. A large
+prime contributes at most $1+2K r_p^2$, since $(1-r_p)^{-k}\le2$
+there. We have proved the bound $\exp(O(K\log K))Z^{\theta'}$ for
+the reference error. It vanishes when $Z=0$, and otherwise
+choosing $K=L/(\log L)^4$ proves \eqref{generalbound}. This completes the upper bound.
+
+\begin{corollary}\label{criterion}
+In each model of Theorems~\ref{hard} and~\ref{integers}, as
+the capacity $x=n,n,\log X$, respectively, tends to infinity, the
+distance tends to zero if and only if for every fixed $\delta>0$
+\[
+                   \sum_{i:\,w_i>\delta x} b_i\to0 .
+\]
+Here the index runs over the selected coordinates, with
+$(w_i,b_i)=(i,1/i)$, $(\deg P,q^{-\deg P})$ or
+$(\log p,1/p)$, respectively.
+\end{corollary}
+\begin{proof}
+The expected weight of coordinates with $w_i\le\delta x$ is
+$O(\delta x)$ by the same weighted intensity estimates as in
+Section~\ref{moments}, or by summing the geometric means directly.
+The probability of any larger hit is bounded by the displayed sum.
+Markov's inequality at $x/2$ bounds $Z$ by this sum plus
+$O(\delta)+e^{-x/2}$. Let $\delta$ decrease to zero.
+Conversely if the sum stays above a positive constant on a
+subsequence, retain a finite sublist with sum between two positive
+constants. Each hit probability is comparable to $b_i$ and the
+largest tends to zero. The probability of at least
+$\lfloor1/\delta\rfloor+1$ distinct hits stays positive, by the
+ordered choice argument in Lemma~\ref{bernoulli}. This forces
+weight greater than $x$, impossible for the actual vector.
+\end{proof}
+
+\section{Sharpness}\label{sharpsec}
+
+\subsection{Fixed points}
+
+Take $I=\{1\}$ in Theorem~\ref{hard}. By the classical fixed-point
+bounds of Arratia and Tavar\'e \cite[equation~(3)]{AT},
+\[
+         d\sim\frac{2^n}{(n+1)!},\qquad
+         Z\sim\frac{e^{-1}}{(n+1)!}.
+\]
+For completeness, at $0\le j\le n$ the absolute mass difference
+is $1/j!$ times the absolute remainder in the expansion of $e^{-1}$
+through degree $n-j$. Its first omitted term is
+$1/(n-j+1)!$ with relative error at most $1/(n-j+2)$.
+On summation the leading terms give binomial weights, and the
+relative error tends to zero by concentration around the midpoint.
+The Poisson mass above $n$ gives the formula for $Z$.
+Now $L=n\log n-n+O(\log n)$, so
+\[
+  \log(d/Z)=(\log 2)\left(
+      \frac L{\log L}+\frac{L\log\log L}{(\log L)^2}
+      +O\left(\frac L{(\log L)^2}\right)\right).
+\]
+Thus both displayed coefficients of $U_*$ are necessary for cycles.
+
+If the field may vary, the same is true for irreducibles. For
+fixed $n$ take all $q$ monic linear polynomials and observe the
+number of distinct divisors among them. Its $j$-th factorial
+moment for $j\le n$ is $(q)_j/q^j$ by choosing $j$ distinct
+factors in order and testing divisibility. Higher factorial
+moments vanish. Thus as $q\to\infty$ the distribution tends to
+that of fixed points on $n$ letters by finite factorial inversion.
+The independent distinct count is binomial with parameters $q,1/q$
+and tends to $\Pois(1)$ in total variation. Under either law the
+probability of a repeated linear factor is at most $q/q^2$ by
+a union bound, so the same limits hold for total multiplicities.
+Consequently the model tail converges to the fixed-point tail
+above, and the distance of the vectors is at least the distance
+of the totals. Take $q$ sufficiently large at each $n$ to get the
+same lower bound up to a constant factor.
+
+\subsection{Thin sets of primes and irreducibles}
+
+We prove optimality of the first coefficient in each of the
+other assertions. We use a complex-valued test and vary the
+capacity while keeping the selected coordinates fixed.
+
+Let $J$ tend to infinity through integers and set $Y=J^2$.
+For integers and for the sieve, select all primes with
+$1-1/\log J\le w_p=(\log p)/Y\le1$ and put $b_p=1/p$.
+For monic polynomials over a fixed $\F_q$ take all irreducibles
+in the same band with $w_P=(\deg P)/Y$ and $b_P=q^{-\deg P}$.
+Use an index $i$ for either list. In each case
+\[
+               H=\sum_i b_i\sim1/\log J.
+\]
+For primes this follows from Mertens' estimate with
+$O(1/\log x)$ remainder in the reciprocal sum to $x$.
+For polynomials the number of degree-$m$ irreducibles is
+$q^m/m+O(q^{m/2}/m)$ by the identity in Section~\ref{moments}
+and the contribution of proper divisors.
+Choose $\lambda>0$ so that
+\[
+     \sum_i b_i e^{\lambda w_i}=J,\qquad
+     z=\lambda-\pi\mathrm i,\qquad
+     \chi_i=-\exp(2\pi\mathrm i w_i).
+\]
+Then $\lambda\sim\log J$ and $\sum_i b_i^2 e^{2\lambda w_i}=o(1)$
+since the largest individual tilted weight is exponentially small
+in $Y$. The choice of phases gives
+\begin{equation}\label{phase}
+     (\chi_i-1)e^{-\pi\mathrm i w_i}=-2\cos(\pi w_i)=2+o(1)
+\end{equation}
+uniformly. Our test of the exponent vector $v$ is
+$\chi(v)=\prod_i\chi_i^{v_i}$.
+
+For integers and polynomials use the independent geometric laws
+of parameters $b_i$. At real $t$, use respectively the subprobability
+of mass $e^{-Yt}$ per integer up to $e^{Yt}$, and the probability
+law at degree $\lfloor Yt\rfloor$ (zero measure if $t<0$).
+Let $D(t)$ be the expectation of the test under the independent
+law minus its integral under the actual law. Define
+\[
+   h_Y(v)=
+    \begin{cases}
+      e^{-Yv}\{e^{Yv}\}&\text{for integers},\\
+      \ind_{v<0}&\text{for polynomials}.
+    \end{cases}
+\]
+Write $w(a)=\sum_i a_i w_i$ for nonnegative integer vectors $a$.
+Telescoping each coordinate of the test gives
+\[
+ D(t)=\sum_a h_Y(t-w(a))
+       \prod_{i:a_i>0} b_i^{a_i}(\chi_i^{a_i}-\chi_i^{a_i-1}).
+\]
+Indeed the discrepancy at thresholds $a$ is
+$h_Y(t-w(a))\prod b_i^{a_i}$ by divisibility. Integrating gives
+\begin{equation}\label{transform}
+   \int_{\R} e^{zt} D(t)\,dt
+     =\left(\int_{\R}e^{zv}h_Y(v)\,dv\right)
+          \prod_i \frac{1-b_i e^{zw_i}}{1-\chi_i b_i e^{zw_i}} .
+\end{equation}
+The integrals and series converge absolutely before summing, since
+$\lambda<Y$, $b_i e^{\lambda w_i}<1$ and the list is finite.
+The first factor is $1/z+O(1/(Y-\lambda))$ by splitting at zero.
+By \eqref{phase}, the logarithm of the modulus of the product
+is $(2+o(1))J$, using the sum of squares to bound the quadratic
+and higher terms.
+
+For the sieve, choose independent Bernoulli variables of means
+$b_i$ and put $y=e^Y$, $X=e^{Yt}$ for $t\ge1$. For $t\ge0$
+define a random subset by prescribing inclusion probabilities
+\[
+      \Prob(U\text{ included})=\ind_{\sum_{i\in U}w_i\le t}
+                              \prod_{i\in U} b_i .
+\]
+This is possible. By subset inversion the exact probability of
+a set $U$ is zero above the cutoff. Below or at it the probability
+is at least $\prod_{i\in U} b_i$ times
+$1-(\prod_i(1+b_i)-1)\ge2-e^H>0$. The empty inclusion has
+probability one. The resulting exponent vector has zero divisibility
+discrepancies for all $d\le X$, including nonsquarefree $d$.
+Use the zero measure at $t<0$. Formula~\eqref{transform} now
+has kernel $\ind_{v<0}$ and product
+$\prod_i(1+b_i(\chi_i-1)e^{zw_i})$, by the same telescoping
+restricted to $a_i=0,1$. Again its log modulus is $(2+o(1))J$.
+Consequently in all three cases
+\begin{equation}\label{lowertransform}
+         \int_{\R} e^{\lambda t}|D(t)|\,dt
+                 \ge \exp((2+o(1))J).
+\end{equation}
+
+Write $W=\sum_i w_i B_i$ for the sum under the relevant independent
+law. Put $\sigma=1$ for the sieve and zero otherwise, and let
+\[
+        F(t)=\E\min(1,\exp(Y(W+\sigma-t))).
+\]
+For $t\ge1$ this dominates the corresponding $Z$, up to a factor
+two to allow $X=\lfloor e^{Yt}\rfloor$ in the integer problem.
+In that case normalizing the subprobability changes the integral
+of the test by at most $e^{-Yt}$. We have
+$F(t)\ll e^{-t}$ since $\E e^W=O(1)$ by independence and the
+bound on $H$.
+
+Suppose that, for one of the three models, the asserted upper
+bound held with a smaller first coefficient. Then for some
+$c<\log 2$ and all sufficiently small $Z$ in that model,
+$d\le Z\exp(cL/\log L)$. Choose $\eta>0$ small and $c'$ with
+$c/(1-\eta)<c'<\log 2$, taking $c>0$ as we may. For
+$t\ge J^{1-\eta}$, we have $\log L\ge(1-\eta)\log J-o(1)$.
+Thus, with $\theta=1-c'/\log J$,
+\[
+            |D(t)|\le 4F(t)^\theta+e^{-Yt}.
+\]
+If $Z=0$ in the sieve case, the distance is already zero by
+\eqref{generalbound}. For $t<J^{1-\eta}$ use $|D(t)|\le2$,
+at integral cost $\exp(o(J))$ in \eqref{lowertransform}.
+
+Set $a=(\lambda+1/J)/\theta$. H\"older gives
+\[
+  \int_0^\infty e^{\lambda t}F(t)^\theta\,dt
+       \le\left(\int_{\R}e^{at}F(t)\,dt\right)^\theta
+                     (J(1-\theta))^{1-\theta}.
+\]
+Indeed the second factor comes from $e^{-t/J}$.
+Integration at fixed $W$ gives
+\[
+    \int_{\R}e^{at}F(t)\,dt
+       =\left(\frac1a+\frac1{Y-a}\right)e^{a\sigma}\E e^{aW}.
+\]
+Now $a-\lambda=c'+o(1)$, so $\sum_i b_i e^{aw_i}=(e^{c'}+o(1))J$.
+The quadratic terms are again negligible, and the logarithm of the
+last integral is $(e^{c'}+o(1))J$. This contradicts
+\eqref{lowertransform}, since $e^{c'}<2$. The examples for the
+sieve and integers have reciprocal sum tending to zero, as claimed.
+
+\subsection{The discrepancy coefficient}
+
+Even when $Z=0$, the individual discrepancy weights in the main
+sum in \eqref{generalbound} cannot be decreased in general.
+Fix any $d>1$ and use the primes in $d$. For $p^j\Vert d$ take the
+reference law $\min(\Geom(1/p),j)$, independently. Take $y$ at least
+the largest prime and $X\ge yd$, so $Z=0$ and there are no gaps.
+Perturb the product law by the signed measure
+\[
+             \epsilon\bigotimes_{p^j\Vert d}
+                     (\delta_j-\delta_{j-1})
+\]
+with $\epsilon>0$ smaller than the least reference atom.
+The total mass stays one. The perturbation of a threshold probability
+is zero unless every local threshold equals the corresponding $j$.
+Thus $\delta(d)=\epsilon$ is the only nonzero discrepancy and the
+total variation distance is exactly $2^{\omega(d)-1}\epsilon$.
+
+\paragraph{AI assistance.}
+OpenAI models assisted with the arguments, literature review,
+finite checks and manuscript preparation.
+
+\paragraph{Supplement.}
+The \href{https://github.com/Kohze/cycles-and-prime-factors/releases/tag/v1.0.0}
+{versioned archive} contains the source and exact finite checks.
+
+\begin{thebibliography}{12}
+\small\raggedright
+\bibitem{AP} G. Afendras and N. Papadatos.
+\emph{A factorial moment distance and an application to the matching problem}.
+\href{https://arxiv.org/abs/1411.1165}{arXiv:1411.1165}.
+\bibitem{ABT} R. Arratia, A. D. Barbour and S. Tavar\'e.
+\emph{On random polynomials over finite fields}.
+\href{https://www.columbia.edu/cu/simontavare/STpapers-pdf/ABT93.pdf}
+{Math. Proc. Cambridge Philos. Soc. 114 (1993), 347--368}.
+\bibitem{AT} R. Arratia and S. Tavar\'e.
+\emph{The cycle structure of random permutations}.
+\href{https://www.columbia.edu/cu/simontavare/STpapers-pdf/AT92a.pdf}
+{Ann. Probab. 20 (1992), 1567--1591}.
+\bibitem{ATgeneral} R. Arratia and S. Tavar\'e.
+\emph{Independent process approximations for random combinatorial structures}.
+Adv. Math. 104 (1994), 90--154.
+\href{https://arxiv.org/abs/1308.3279}{arXiv:1308.3279}.
+\bibitem{CJY} L. H. Y. Chen, A. Jaramillo and X. Yang.
+\emph{A generalized Kubilius--Barban--Vinogradov bound for prime multiplicities}.
+\href{https://doi.org/10.30757/ALEA.v20-27}{ALEA 20 (2023), 713--730}.
+\bibitem{Ford} K. Ford. \emph{Cycle type of random permutations: a toolkit}.
+Discrete Anal. 2022, Paper No.~9.
+\href{https://arxiv.org/abs/2104.12019}{arXiv:2104.12019}.
+\bibitem{Shift} K. Ford.
+\emph{Poisson approximation of prime divisors of shifted primes}.
+Int. Math. Res. Not. 2025, rnaf079.
+\href{https://arxiv.org/abs/2408.03803}{arXiv:2408.03803}.
+\bibitem{Gor} O. Gorodetsky.
+\emph{A Kubilius model for sieve-theoretic sequences}.
+\href{https://doi.org/10.1007/s10476-026-00178-w}{Analysis Mathematica 52 (2026), 999--1022}.
+References to theorem and equation numbers follow
+\href{https://arxiv.org/abs/2608.14190v1}{arXiv:2608.14190v1}.
+\bibitem{Kub} J. Kubilius.
+\emph{Probabilistic methods in the theory of numbers}.
+Translations of Mathematical Monographs 11, AMS, 1964.
+\bibitem{MP} E. Manstavi\v cius and R. Petuchovas.
+\emph{Local probabilities and total variation distance for random permutations}.
+Ramanujan J. 43 (2017), 679--696.
+\bibitem{Ten} G. Tenenbaum.
+\emph{Crible d'\'Eratosth\`ene et mod\`ele de Kubilius}.
+Number Theory in Progress II (1999), 1099--1129.
+\href{https://tenenb.perso.math.cnrs.fr/PPP/EK.pdf}{Corrected text}.
+\end{thebibliography}
+\end{document}

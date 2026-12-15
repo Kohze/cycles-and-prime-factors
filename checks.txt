@@ -1,0 +1,5 @@
+Permutations and joint factorial moments (46233, 384)
+Monic polynomials and distinct linear factor moments (23937, 125)
+Integer cases and extreme (d/Z, X, primes) (31500, (Fraction(255, 1024), 255, (2,)), (Fraction(16323040373351, 9689276797200), 400, (2, 3, 5, 7, 11, 13)))
+Truncated inclusion tests 4096
+Discrepancy weight tests 5832
